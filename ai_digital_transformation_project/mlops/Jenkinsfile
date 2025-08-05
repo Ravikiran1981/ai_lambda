@@ -1,0 +1,26 @@
+
+pipeline {
+  agent any
+  stages {
+    stage('Train') {
+      steps {
+        sh 'python train_model.py'
+      }
+    }
+    stage('Package') {
+      steps {
+        sh 'zip -r model_package.zip lambda_function.py credit_risk_model.pkl'
+      }
+    }
+    stage('Upload to S3') {
+      steps {
+        sh 'aws s3 cp model_package.zip s3://ml-models-fiserv/'
+      }
+    }
+    stage('Deploy Lambda') {
+      steps {
+        sh 'aws lambda update-function-code --function-name CreditRiskLambda --s3-bucket ml-models-fiserv --s3-key model_package.zip'
+      }
+    }
+  }
+}
