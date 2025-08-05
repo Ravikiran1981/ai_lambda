@@ -1,5 +1,5 @@
 
-# AI-Powered Digital Transformation – Fiserv
+# AI-Powered Digital Transformation
 
 ## 📦 Project Modules
 
